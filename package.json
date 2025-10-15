@@ -1,0 +1,61 @@
+{
+    "name": "meeting-translator",
+    "displayName": "Meeting Translator",
+    "description": "Real-time translation for video meetings",
+    "version": "1.0.0",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onCommand:meeting-translator.start"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "meeting-translator.start",
+                "title": "Start Meeting Translation",
+                "category": "Meeting Translator"
+            }
+        ],
+        "configuration": {
+            "title": "Meeting Translator",
+            "properties": {
+                "meetingTranslator.sourceLanguage": {
+                    "type": "string",
+                    "default": "en",
+                    "description": "Source language for translation"
+                },
+                "meetingTranslator.targetLanguage": {
+                    "type": "string",
+                    "default": "es",
+                    "description": "Target language for translation"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "dependencies": {
+        "axios": "^1.5.0",
+        "ws": "^8.14.0"
+    },
+    "keybindings": [
+        {
+            "command": "meeting-translator.start",
+            "key": "ctrl+shift+t",
+            "mac": "cmd+shift+t"
+        }
+    ],
+    "devDependencies": {
+        "@types/node": "^24.7.2",
+        "@types/vscode": "^1.105.0",
+        "typescript": "^5.9.3"
+    }
+}
